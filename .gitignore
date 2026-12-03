@@ -1,0 +1,99 @@
+# ============================================================
+# course_advisor · Git 忽略规则
+#
+# 原则：源码、脚本与配置入库；可由脚本重建的数据、占用大量空间的
+#       依赖/环境、以及无需上传的报告文档不入库。
+# 如需恢复被忽略的运行数据，执行：
+#   cd course_advisor
+#   python scripts/build_dataset.py     # 重建 data/ 下的 CSV 与 app.db
+#   python scripts/train_eval.py        # 重建 outputs/ 下的评估结果
+# ============================================================
+
+# ---------- 1. 虚拟环境（.venv/.class/.course 合计约 760 MB） ----------
+.venv/
+.class/
+.course/
+venv/
+env/
+ENV/
+.conda/
+pyvenv.cfg
+
+# ---------- 2. 离线依赖轮子（offline_wheels 约 176 MB，用 requirements.txt 还原即可） ----------
+offline_wheels/
+*.whl
+*.tar.gz
+*.zip
+
+# ---------- 3. Python 缓存与构建产物 ----------
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg
+*.egg-info/
+build/
+dist/
+.eggs/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.pytype/
+.ipynb_checkpoints/
+.coverage
+.coverage.*
+htmlcov/
+.coverage*
+nosetests.xml
+coverage.xml
+
+# ---------- 4. 运行时生成的数据、模型与评估产物（均由脚本重建） ----------
+/course_advisor/data/
+/course_advisor/models/
+/course_advisor/outputs/
+jieba.cache
+*.cache
+*.joblib
+*.pkl
+*.pickle
+*.h5
+*.pt
+*.onnx
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+
+# ---------- 5. 报告与 Office 临时文件（按需求：所有 .doc 均不上传） ----------
+*.doc
+*.docx
+*.dot
+~$*
+*.tmp
+*.bak
+
+# ---------- 6. 日志与临时文件 ----------
+*.log
+logs/
+*.out
+*.err
+
+# ---------- 7. 环境变量与密钥 ----------
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+
+# ---------- 8. 编辑器与操作系统 ----------
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+Thumbs.db
+desktop.ini
+ehthumbs.db
+.DS_Store
+$RECYCLE.BIN/
